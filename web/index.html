@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💰 Expense Tracker Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>💰 Expense Tracker</h1>
+    <div class="controls">
+      <input type="month" id="monthPicker" />
+      <button id="refreshBtn">🔄</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards">
+      <div class="card income">
+        <div class="label">💰 รายรับ</div>
+        <div class="value" id="incomeValue">—</div>
+      </div>
+      <div class="card expense">
+        <div class="label">💸 รายจ่าย</div>
+        <div class="value" id="expenseValue">—</div>
+      </div>
+      <div class="card balance">
+        <div class="label">💼 คงเหลือ</div>
+        <div class="value" id="balanceValue">—</div>
+      </div>
+      <div class="card count">
+        <div class="label">📝 จำนวนรายการ</div>
+        <div class="value" id="countValue">—</div>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="chart-box">
+        <h2>📈 รายรับ–รายจ่ายรายวัน</h2>
+        <canvas id="dailyChart"></canvas>
+      </div>
+      <div class="chart-box">
+        <h2>🥧 รายจ่ายแยกตามหมวด</h2>
+        <canvas id="categoryChart"></canvas>
+      </div>
+    </section>
+
+    <section class="table-box">
+      <h2>🧾 รายการล่าสุด</h2>
+      <div class="export">
+        <button id="exportCsvBtn">⬇️ Export CSV</button>
+      </div>
+      <table id="txTable">
+        <thead>
+          <tr>
+            <th>วันที่</th>
+            <th>ประเภท</th>
+            <th>จำนวน</th>
+            <th>หมวด</th>
+            <th>หมายเหตุ</th>
+            <th>สลิป</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <footer>
+      <p id="statusBar">Loading…</p>
+      <p class="small">
+        ⚙️ ตั้งค่า API URL ที่ไฟล์ <code>app.js</code> (ตัวแปร <code>API_URL</code>)
+      </p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
